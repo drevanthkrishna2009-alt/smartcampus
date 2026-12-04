@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA-Robot Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===========HEADER SECTION============== -->
+
+    <!-- Contains project logo, navigation, system status, mission button -->
+    <header class="topbar">
+
+        <!-- Project branding -->
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h1>NETRA</h1>
+                <p>ROBOT MISSION CONTROL</p>
+            </div>
+        </div>
+
+        <!-- Navigation links to differnt dashboard sections -->
+        <nav>
+            <a href="#dashboard">Dashborad</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#telemetry">Telemetry</a>
+            <a href="#alerts">Alerts</a>
+        </nav>
+
+        <!-- Displays system status and live clock -->
+        <div class="header-right">
+            <span class="online-dot"></span>
+            <span>SYSTEM ONLINE</span>
+            <strong id="clock">--:--:--</strong>
+        </div>
+
+        <!-- Open the mission dispatch popup -->
+        <button id="dispatch-open" type="button">+Dispatch Mission</button>
+
+        <!-- Connects the external javascript file -->
+        <script src="script.js"></script>
+
+    </header>
+
+    <!-- =====DASHBOARD============ -->
+
+    <main class="page">
+
+        <!-- ===========KPI CARDS======= -->
+        <section class="kpi-grid">
+            <article class="kpi-card">
+                <span>ROVERS ONLINE</span>
+                <h2 id="online-count">6/6</h2>
+                <p>Active Rover Units</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>AVERGAE BATTERYE</span>
+                <h2 id="average-battery">76%</h2>
+                <p>Fleet battery level</p>
+            </article>
+
+            <article class="kpi-card">
+                <span>OPEN ALERTS</span>
+                <h2 id="alert-count">0</h2>
+                <p>Requires Attention</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>DISTANCE TODAY</span>
+                <h2 id="distance">13.6 km</h2>
+                <p>Total simulated distance</p>
+            </article>
+
+        </section>
+
+    </main>
+   
+
+    
+</body>
+</html>
