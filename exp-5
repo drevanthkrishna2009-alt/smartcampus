@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Enrollment System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.6;
+    }
+    label {
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    select {
+      padding: 5px 8px;
+      margin-right: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h2>Online Course Enrollment Management</h2>
+
+  <label for="deptSelect">Department:</label>
+  <select id="deptSelect">
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+    <option value="All">All</option>
+  </select>
+
+  <label for="courseSelect">Course:</label>
+  <select id="courseSelect">
+    <option value="JavaScript">JavaScript</option>
+    <option value="React JS">React JS</option>
+    <option value="Python">Python</option>
+  </select>
+
+  <div id="summary"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Department</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+
+  <script>
+    // (a) Array of student enrollment objects
+    const enrollments = [
+      { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+      { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+      { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+      { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+      { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+    ];
+
+    const deptSelect = document.getElementById("deptSelect");
+    const courseSelect = document.getElementById("courseSelect");
+    const summary = document.getElementById("summary");
+    const studentTable = document.getElementById("studentTable");
+
+    function showDetails() {
+      const dept = deptSelect.value;
+      const course = courseSelect.value;
+
+      // 2. filter() -> students in the chosen department
+      const deptStudents = enrollments.filter(function (item) {
+        if (dept === "All") {
+          return true;
+        }
+        return item.department === dept;
+      });
+
+      const deptNames = deptStudents.map(function (item) {
+        return item.studentName;
+      });
+
+      // 3. map() -> names of students in the chosen course
+      const courseStudents = deptStudents.filter(function (item) {
+        return item.courseName === course;
+      });
+
+      const courseNames = courseStudents.map(function (item) {
+        return item.studentName;
+      });
+
+      // 4. reduce() -> count only students whose status is "Enrolled"
+      const enrolledCount = courseStudents.reduce(function (total, item) {
+        if (item.status === "Enrolled") {
+          return total + 1;
+        }
+        return total;
+      }, 0);
+
+      // 5. Update summary text
+      summary.innerHTML =
+        "<p><strong>Selected Department:</strong> " + dept + "</p>" +
+        "<p><strong>Students:</strong> " + (deptNames.join(", ") || "None") + "</p>" +
+        "<p><strong>" + course + " Students:</strong> " + (courseNames.join(", ") || "None") + "</p>" +
+        "<p><strong>Total Enrolled in " + course + ":</strong> " + enrolledCount + "</p>";
+
+      // Fill table rows for the filtered department records
+      let rows = "";
+      for (let i = 0; i < deptStudents.length; i++) {
+        const s = deptStudents[i];
+        rows +=
+          "<tr>" +
+            "<td>" + s.rollNumber + "</td>" +
+            "<td>" + s.studentName + "</td>" +
+            "<td>" + s.courseName + "</td>" +
+            "<td>" + s.department + "</td>" +
+            "<td>" + s.status + "</td>" +
+          "</tr>";
+      }
+      studentTable.innerHTML = rows;
+    }
+
+    deptSelect.addEventListener("change", showDetails);
+    courseSelect.addEventListener("change", showDetails);
+
+    // Run once when the page opens
+    showDetails();
+  </script>
+</body>
+</html>

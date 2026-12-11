@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function validateForm(){
+            var name=document.getElementById("t1").value;
+            
+            if(name==""){
+                alert("Name is required");
+                return false;
+            }
+            var password=document.getElementById("p1").value;
+            if(password==""){
+                alert("Password is required");
+                return false;
+            }
+            var confirmpassword=document.getElementById("p2").value;
+            if(confirmpassword!=password){
+                alert("Passwords do not match");
+                return false;
+            }
+            var domain=document.getElementById("Domain").value;
+            if(domain==""){
+                alert("Domain is required");
+                return false;
+            }
+            var gender=document.querySelector('input[name="gender"]:checked');
+            if(gender==null){
+                alert("Gender is required");
+                return false;
+            }
+            var hobbies=document.querySelectorAll('input[name="hobbies"]:checked');
+            if(hobbies.length==0){
+                alert("At least one hobby is required");
+                return false;
+            }
+            var dept=document.getElementById("dept").value;
+            if(dept==""){   
+                alert("Department is required");
+                return false;
+            }
+            var phonenumber=document.getElementById("phone").value;
+            if(phonenumber==""){
+                alert("Phone number is required");
+                return false;
+            }
+            
+        }
+    </script>
+</head>
+<body>
+    <h1>Student Registration Form</h1>
+    <form onsubmit="return validateForm()" method="post" action="success.html">
+        <label>Name:</label>
+        <input type="text" id="t1" name="name"><br><br>
+        <label>Enter Your Password:</label>
+        <input type="password" id="p1" name="password"><br><br>
+        <label>Confirm Your Password:</label>
+        <input type="password" id="p2" name="confirmpassword"><br><br>
+        <label>Domain</label>
+        <textarea id="Domain" name="domain"></textarea><br><br>
+        <label>Gender</label><br>
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label><br>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label><br><br>
+        <label>Hobbies</label><br>
+        <input type="checkbox" id="hobby1" name="hobbies" value="reading">Reading
+        <input type="checkbox" id="hobby2" name="hobbies" value="sports">Sports
+        <input type="checkbox" id="hobby3" name="hobbies" value="Music">Music
+        <br><br>
+        <label>Department</label>
+        <select id="dept" name="department">
+            <option value="">Select Department</option>
+            <option value="cse">CSE</option>
+            <option value="it">IT</option>
+            <option value="ece">ECE</option>
+        </select>
+        <br><br>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+    </form>
+
+
+    
+</body>
+</html>

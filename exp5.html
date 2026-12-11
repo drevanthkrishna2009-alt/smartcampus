@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Enrollment System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0b192c;
+      color: #dbeafe;
+      margin: 30px;
+      text-align: left;
+      line-height: 1.6;
+    }
+    h2, h3 {
+      color: #93c5fd;
+    }
+    label {
+      font-weight: bold;
+      margin-right: 6px;
+      color: #bfdbfe;
+    }
+    select {
+      padding: 6px 10px;
+      margin-right: 14px;
+      margin-bottom: 12px;
+      background-color: #1e3a5f;
+      color: #eff6ff;
+      border: 1px solid #60a5fa;
+      border-radius: 4px;
+    }
+    #summary {
+      max-width: 520px;
+      background-color: #13294b;
+      border-left: 4px solid #60a5fa;
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+    #studentList {
+      list-style: none;
+      padding: 0;
+      max-width: 520px;
+      margin-top: 10px;
+    }
+    #studentList li {
+      background-color: #17345e;
+      border: 1px solid #3b82f6;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Online Course Enrollment Management</h2>
+
+  <label for="deptSelect">Department:</label>
+  <select id="deptSelect">
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+    <option value="All">All</option>
+  </select>
+
+  <label for="courseSelect">Course:</label>
+  <select id="courseSelect">
+    <option value="JavaScript">JavaScript</option>
+    <option value="React JS">React JS</option>
+    <option value="Python">Python</option>
+  </select>
+
+  <div id="summary"></div>
+
+  <h3>Filtered Student Records</h3>
+  <ul id="studentList"></ul>
+
+  <script>
+    const enrollments = [
+      { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+      { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+      { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+      { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+      { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+    ];
+
+    const deptSelect = document.getElementById("deptSelect");
+    const courseSelect = document.getElementById("courseSelect");
+    const summary = document.getElementById("summary");
+    const studentList = document.getElementById("studentList");
+
+    function showDetails() {
+      const dept = deptSelect.value;
+      const course = courseSelect.value;
+
+      const deptStudents = enrollments.filter(function (item) {
+        if (dept === "All") {
+          return true;
+        }
+        return item.department === dept;
+      });
+
+      const deptNames = deptStudents.map(function (item) {
+        return item.studentName;
+      });
+
+      const courseStudents = deptStudents.filter(function (item) {
+        return item.courseName === course;
+      });
+
+      const courseNames = courseStudents.map(function (item) {
+        return item.studentName;
+      });
+
+      const enrolledCount = courseStudents.reduce(function (total, item) {
+        if (item.status === "Enrolled") {
+          return total + 1;
+        }
+        return total;
+      }, 0);
+
+      summary.innerHTML =
+        "<p><strong>Selected Department:</strong> " + dept + "</p>" +
+        "<p><strong>Students:</strong> " + (deptNames.join(", ") || "None") + "</p>" +
+        "<p><strong>" + course + " Students:</strong> " + (courseNames.join(", ") || "None") + "</p>" +
+        "<p><strong>Total Enrolled in " + course + ":</strong> " + enrolledCount + "</p>";
+
+      let items = "";
+      for (let i = 0; i < deptStudents.length; i++) {
+        const s = deptStudents[i];
+        items +=
+          "<li>" +
+            s.rollNumber + " - " + s.studentName + " | " +
+            s.courseName + " | " + s.department + " | " + s.status +
+          "</li>";
+      }
+      studentList.innerHTML = items;
+    }
+
+    deptSelect.addEventListener("change", showDetails);
+    courseSelect.addEventListener("change", showDetails);
+
+    showDetails();
+  </script>
+</body>
+</html>

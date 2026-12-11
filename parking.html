@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking System</title>
+</head>
+<body>
+
+    <h1>Smart Parking System</h1>
+
+    <label for="vehicleNumber">Vehicle Number:</label>
+    <input type="text" id="vehicleNumber">
+    <br><br>
+
+    <label for="vehicleType">Vehicle Type:</label>
+    <select id="vehicleType">
+        <option value="">Select Type</option>
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+        <option value="Truck">Truck</option>
+    </select>
+    <br><br>
+
+    <label for="parkingSlot">Parking Slot:</label>
+    <input type="text" id="parkingSlot">
+    <br><br>
+
+    <button onclick="allocateSlot()">Allocate Slot</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+        function allocateSlot() {
+            const vehicleNumber = document.getElementById("vehicleNumber").value.trim();
+            const vehicleType = document.getElementById("vehicleType").value;
+            const parkingSlot = document.getElementById("parkingSlot").value.trim();
+            const output = document.getElementById("output");
+
+            if (vehicleNumber === "" || vehicleType === "" || parkingSlot === "") {
+                output.textContent = "Please enter all details!";
+            } else {
+                output.textContent = "Parking slot " + parkingSlot + " is allocated, vehicle number is " + vehicleNumber + " and vehicle type is " + vehicleType;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,193 +1,241 @@
-/* ====================GLOBAL RESET============= */
-/* Removes default browser spacing and used border-box sizing */
-
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* Enable smooth scrolling when links are clicked */
-html{
-    scroll-behavior: smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Main page styling */
-
-body{
-    background: #08111f;
-    color: #edf4ff;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
+body {
+  background-color: #0b1627;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
 
-/* Applies the sam efont to form controls */
-button, input, select{
-    font-family: inherit;
+button {
+  font-family: inherit;
+  background: rgb(246, 221, 29);
+  color: brown;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
 }
 
-
-/* ==================BUTTON STYLING================ */
-
-button{
-    background: #287ee8;
-    border: 0;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-}
-/* 
-Changes button colour when the mouse over it */
-button:hover{
-    background: #07dafb;
-}
-/* 
-================HEADER SECTION================== */
-
-/* Create top navigation bar */
-
-.topbar{
-    min-height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap:20px;
-    background: #111f34;
-    border-bottom: 1px solid #2a3d59;
-    padding: 15px 4%;
-    
+.topbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 4%;
+  background-color: #14243a;
+  border-bottom: 1px solid #2a4262;
 }
 
-
-/* Arrange the logo and project name horizontally */
-.brand{
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
 }
 
-
-/* NETRA LOGO styling */
-.brand-logo{
-    background: #287ee8;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 23px;
-    font-weight: bold;
-}
-/* 
-project title and sub title */
-
-.brand h1{
-    color: #54a5ff;
-    letter-spacing: 3px;
+.brand-logo {
+  background-color: rgb(0, 0, 0);
+  color: #39d6a0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: bold;
+  font-size: 23px;
 }
 
-.brand p{
-    font-size: 9px;
-    color: #91a8c5;
+.brand h1 {
+  color: white;
+  letter-spacing: 3px;
 }
 
-
-/* Navigation menu layout */
-
-nav{
-    display: flex;
-    gap: 20px;
-
-}
-/* 
-Navigation Link styling */
-nav a{
-    color: #aebed3;
-    text-decoration: none;
-    font-size: 13px;
-}
-/* 
-Navigation hover Effect */
-
-nav a:hover{
-    color: #54a5ff;
+.brand p {
+  color: #91a8c5;
+  font-size: 9px;
 }
 
-
-/* System status and clock layout */
-
-.header-right{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #39d6a0;
-    font-size: 11px;
+.nav {
+  display: flex;
+  gap: 20px;
 }
 
-
-/* Green circle indicating online status */
-
-.online-dot{
-    width: 9px;
-    height: 9px;
-    background: #39d6a0;
-    border-radius: 50%;
+.nav a {
+  color: aquamarine;
+  font-size: 13px;
+  text-decoration: none;
 }
 
-/* Digital clock styling */
-
-#clock{
-    color: white;
-    margin-left: 10px;
-    font-family: monospace;
+.nav a:hover {
+  color: rgb(0, 255, 17);
 }
 
-/* Style for main page */
-
-.page{
-    padding: 35px 5%;
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #39d6a0;
 }
 
-.page p{
-    color: #91a8c5;
+.online-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #39d6a0;
+  border-radius: 50%;
+  display: inline-block;
 }
 
-/* KPI cards */
-.kpi-grid{
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap:16px;
-    margin-bottom: 30px;
+#clock {
+  color: #ffd700;
+  font-family: monospace;
+  margin-left: 10px;
 }
 
-.kpi-card{
-    background: #14243a;
-    border: 1px solid #2a4262;
-    border-radius: 12px;
-    padding: 22px;
-    transition: 0.2s;
-}
-/* 
-card hover animation */
-
-.kpi-card:hover{
-    border-color: #438cff;
-    transform: translateY(-3px);
+.page {
+  padding: 35px 5%;
 }
 
-.kpi-card span{
-    color: #91a8c5;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-weight: bold;
+.page p {
+  color: #91a8c5;
 }
 
-.kpi-card h2{
-    color: #54a5ff;
-    font-size: 29px;
-    margin: 14px 0 8px;
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
 }
 
-.kpi-card p{
-    color: #91a8c5;
-    font-size: 12px;
+.kpi-card {
+  background-color: #14243a;
+  border: 1px solid #2a4262;
+  border-radius: 12px;
+  padding: 22px;
+  transition: 0.2s;
+  text-align: center;
+}
+
+.kpi-card:hover {
+  border-color: #39d6a0;
+  transform: translateY(-3px);
+}
+
+.kpi-card span {
+  font-size: 10px;
+  color: #91a8c5;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.kpi-card h1 {
+  font-size: 28px;
+  margin: 14px 0 8px;
+  color: #39d6a0;
+}
+
+.kpi-card p {
+  font-size: 12px;
+  color: #91a8c5;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 26px;
+}
+
+.section-heading p {
+  color: #91a8c5;
+  margin-top: 8px;
+}
+
+.live-tag {
+  color: #39d6a0;
+  background-color: #123812;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.panel {
+  background: #14243a;
+  border: 1px solid #2a4262;
+  border-radius: 12px;
+  padding: 22px;
+  transition: 0.2s;
+  margin-bottom: 30px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.panel-title h2,
+.panel h2 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.panel-title p,
+.panel p {
+  color: #91a8c5;
+  font-size: 12px;
+}
+
+#rover-search {
+  background: #0b1627;
+  border: 1px solid #5e7da5;
+  color: white;
+  padding: 10px;
+  border-radius: 7px;
+  width: 220px;
+}
+
+#rover-search:hover {
+  border: 1px solid #de55ef;
+  cursor: pointer;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid #2a4262;
+}
+
+th {
+  color: #91a8c5;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+td {
+  color: white;
 }

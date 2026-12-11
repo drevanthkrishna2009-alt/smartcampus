@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Delivery</title>
+</head>
+<body>
+
+    <h1>Online Food Delivery</h1>
+    <button onclick="loadRestaurants()">Load Restaurants</button>
+
+    <div id="restaurantList"></div>
+
+    <script>
+        function loadRestaurants() {
+            const restaurants = [
+                {
+                    name: "ravi kumar",
+                    category: "south",
+                    location: "hyderabad"
+                },
+                {
+                    name: "neha sharma",
+                    category: "north",
+                    location: "guntur"
+                }
+            ];
+
+            const container = document.getElementById("restaurantList");
+            container.innerHTML = "";
+
+            restaurants.forEach(item => {
+                container.innerHTML += `
+                    <h3>${item.name}</h3>
+                    <p>Category: ${item.category}<br>Location: ${item.location}</p>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>
